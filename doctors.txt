@@ -1,0 +1,4 @@
+D101,Dr. Rajesh Kumar,Cardiologist,9876543210,rajesh@gmail.com,10
+D101,Dr. Rajesh Kumar,Cardiologist,9876543210,rajesh@gmail.com,10
+D102,Dr. Priya Sharma,Neurologist,9876543211,priya@gmail.com,8
+D103,Dr. Anil Reddy ,Orthopedic,9876543212 ,anil@gmail.com,12
