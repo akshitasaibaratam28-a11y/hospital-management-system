@@ -2,83 +2,91 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Appointment Management</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<title>Appointment Management</title>
 
-    <style>
-        body {
-            background: #eef4fb;
-            font-family: Arial, sans-serif;
-        }
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-        .sidebar {
-            width: 250px;
-            height: 100vh;
-            background: #0d6efd;
-            position: fixed;
-            left: 0;
-            top: 0;
-            color: white;
-        }
+<style>
 
-        .sidebar h2 {
-            text-align: center;
-            padding: 25px;
-        }
+body{
+    background:#eef4fb;
+    font-family:Arial,sans-serif;
+}
 
-        .sidebar a {
-            display: block;
-            color: white;
-            text-decoration: none;
-            padding: 15px 25px;
-            font-size: 18px;
-        }
+.sidebar{
+    width:250px;
+    height:100vh;
+    position:fixed;
+    background:#0d6efd;
+    color:white;
+}
 
-        .sidebar a:hover {
-            background: white;
-            color: #0d6efd;
-        }
+.sidebar h2{
+    text-align:center;
+    padding:20px;
+}
 
-        .content {
-            margin-left: 270px;
-            padding: 30px;
-        }
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:15px 20px;
+    font-size:18px;
+}
 
-        .card {
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0px 0px 10px lightgray;
-        }
-    </style>
+.sidebar a:hover{
+    background:white;
+    color:#0d6efd;
+}
+
+.content{
+    margin-left:270px;
+    padding:30px;
+}
+
+.card{
+    border:none;
+    border-radius:10px;
+    box-shadow:0px 0px 10px lightgray;
+}
+
+</style>
 
 </head>
 
 <body>
 
 <!-- Sidebar -->
+
 <div class="sidebar">
 
-    <h2>🏥 Hospital</h2>
+<h2>🏥 Hospital</h2>
 
-    <a href="/dashboard">🏠 Dashboard</a>
-    <a href="/doctors">👨‍⚕️ Doctors</a>
-    <a href="/patients">🧑 Patients</a>
-    <a href="/appointments">📅 Appointments</a>
-    <a href="/billing">💰 Billing</a>
-    <a href="/reports">📊 Reports</a>
-    <a href="/logout">🚪 Logout</a>
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/doctors">👨‍⚕️ Doctors</a>
+<a href="/patients">🧑 Patients</a>
+<a href="/appointments">📅 Appointments</a>
+<a href="/patient_login">
+    <button>Patient Login</button>
+</a>
+    <a href="/payment">
+    <button>💳 Online Payment</button>
+</a>
+<a href="/billing">💰 Billing</a>
+<a href="/reports">📊 Reports</a>
+<a href="/logout">🚪 Logout</a>
 
 </div>
 
 <!-- Content -->
+
 <div class="content">
 
 <h2 class="mb-4">📅 Appointment Management</h2>
 
-<!-- Add Appointment -->
 <div class="card p-4">
 
 <form action="/appointments" method="POST">
@@ -126,44 +134,48 @@
 
 <br>
 
-<!-- Search -->
 <div class="card p-4">
 
 <h4>Appointment List</h4>
 
-<form action="/appointments" method="GET" class="mb-3">
+<form action="/appointments" method="GET">
 
-<div class="row">
+<div class="row mb-3">
 
 <div class="col-md-6">
+
 <input
 type="text"
 class="form-control"
 name="search"
-placeholder="Search Appointment ID / Doctor / Patient">
+placeholder="Search Appointment">
+
 </div>
 
 <div class="col-md-2">
+
 <button class="btn btn-primary">
 🔍 Search
 </button>
+
 </div>
 
 </div>
 
 </form>
 
-<!-- Appointment Table -->
 <table class="table table-bordered table-hover">
 
 <thead class="table-primary">
 
 <tr>
+
 <th>ID</th>
 <th>Doctor</th>
 <th>Patient</th>
 <th>Date</th>
 <th>Time</th>
+
 </tr>
 
 </thead>

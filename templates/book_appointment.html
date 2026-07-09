@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Online Appointment Booking</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+background:white;
+width:450px;
+padding:30px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+h1{
+text-align:center;
+color:#0077cc;
+margin-bottom:20px;
+}
+
+label{
+display:block;
+margin-top:15px;
+font-weight:bold;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:5px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+button{
+width:100%;
+margin-top:20px;
+padding:12px;
+background:#0077cc;
+color:white;
+border:none;
+border-radius:8px;
+font-size:18px;
+cursor:pointer;
+}
+
+button:hover{
+background:#005fa3;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🏥 Online Appointment Booking</h1>
+
+<form action="/book_appointment" method="POST">
+
+<label>Patient Name</label>
+
+<input
+type="text"
+name="patient_name"
+placeholder="Enter Patient Name"
+required>
+
+<label>Doctor Name</label>
+
+<input
+type="text"
+name="doctor_name"
+placeholder="Enter Doctor Name"
+required>
+
+<label>Date</label>
+
+<input
+type="date"
+name="date"
+required>
+
+<label>Time</label>
+
+<input
+type="time"
+name="time"
+required>
+
+<button type="submit">
+
+📅 Book Appointment
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

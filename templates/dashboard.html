@@ -1,7 +1,9 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -13,10 +15,9 @@
 
 body{
     background:#eef4fb;
-    font-family:Arial, sans-serif;
+    font-family:Arial,sans-serif;
 }
 
-/* SIDEBAR */
 .sidebar{
     width:250px;
     height:100vh;
@@ -25,19 +26,19 @@ body{
     left:0;
     top:0;
     color:white;
-    padding-top:20px;
 }
 
 .sidebar h2{
     text-align:center;
-    margin-bottom:20px;
+    padding:25px;
+    font-weight:bold;
 }
 
 .sidebar a{
     display:block;
     color:white;
     text-decoration:none;
-    padding:12px 25px;
+    padding:15px 25px;
     font-size:18px;
 }
 
@@ -46,16 +47,24 @@ body{
     color:#0d6efd;
 }
 
-/* CONTENT */
 .content{
-    margin-left:260px;
+    margin-left:270px;
     padding:30px;
 }
 
 .card{
     border:none;
-    border-radius:12px;
-    box-shadow:0 0 12px lightgray;
+    border-radius:15px;
+    box-shadow:0 0 15px lightgray;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.progress{
+    height:25px;
 }
 
 </style>
@@ -64,7 +73,8 @@ body{
 
 <body>
 
-<!-- SIDEBAR -->
+<!-- Sidebar -->
+
 <div class="sidebar">
 
 <h2>🏥 Hospital</h2>
@@ -77,55 +87,181 @@ body{
 <a href="/reports">📊 Reports</a>
 <a href="/logout">🚪 Logout</a>
 
+<hr class="text-white">
+
+<h5 class="text-center">Patient Portal</h5>
+
+<a href="/patient_login">🧑 Patient Login</a>
+<a href="/payment">💳 Online Payment</a>
+
 </div>
 
-<!-- CONTENT -->
+<!-- Content -->
+
 <div class="content">
 
-<h1>Welcome Admin 👋</h1>
-<p>Hospital Management Dashboard</p>
+<h2>
+Welcome,
+<b>{{ user }}</b> 👋
+</h2>
 
-<!-- STATS -->
-<div class="row mt-4">
+<p class="text-muted">
+Hospital Management Dashboard
+</p>
 
-<div class="col-md-3">
-<div class="card p-4 text-center">
-<h4>Doctors</h4>
-<h2>{{ doctors }}</h2>
-</div>
-</div>
+<hr>
 
-<div class="col-md-3">
-<div class="card p-4 text-center">
-<h4>Patients</h4>
-<h2>{{ patients }}</h2>
-</div>
-</div>
+<div class="row">
 
-<div class="col-md-3">
-<div class="card p-4 text-center">
-<h4>Appointments</h4>
-<h2>{{ appointments }}</h2>
+<div class="col-md-3 mb-4">
+<div class="card bg-primary text-white p-4 text-center">
+<h5>👨‍⚕️ Doctors</h5>
+<h1>{{ doctors }}</h1>
 </div>
 </div>
 
-<div class="col-md-3">
-<div class="card p-4 text-center">
-<h4>Bills</h4>
-<h2>0</h2>
+<div class="col-md-3 mb-4">
+<div class="card bg-success text-white p-4 text-center">
+<h5>🧑 Patients</h5>
+<h1>{{ patients }}</h1>
+</div>
+</div>
+
+<div class="col-md-3 mb-4">
+<div class="card bg-warning text-dark p-4 text-center">
+<h5>📅 Appointments</h5>
+<h1>{{ appointments }}</h1>
+</div>
+</div>
+
+<div class="col-md-3 mb-4">
+<div class="card bg-danger text-white p-4 text-center">
+<h5>💰 Bills</h5>
+<h1>{{ bills }}</h1>
 </div>
 </div>
 
 </div>
 
-<!-- ABOUT -->
-<div class="mt-5">
+<div class="row">
 
-<h3>About Project</h3>
+<div class="col-md-6">
+
+<div class="card p-4">
+
+<h3>💰 Revenue Analytics</h3>
+
+<hr>
+
+<h1 class="text-success">₹ {{ revenue }}</h1>
+
+<p>Total Revenue Generated</p>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="card p-4">
+
+<h3>📊 Hospital Statistics</h3>
+
+<hr>
+
+<table class="table">
+
+<tr>
+<th>Total Doctors</th>
+<td>{{ doctors }}</td>
+</tr>
+
+<tr>
+<th>Total Patients</th>
+<td>{{ patients }}</td>
+</tr>
+
+<tr>
+<th>Total Appointments</th>
+<td>{{ appointments }}</td>
+</tr>
+
+<tr>
+<th>Total Bills</th>
+<td>{{ bills }}</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="card p-4">
+
+<h3>📈 Dashboard Analytics</h3>
+
+<hr>
+
+<h5>👨‍⚕️ Doctors ({{ doctors }})</h5>
+
+<div class="progress mb-3">
+<div class="progress-bar bg-primary"
+style="width: {{ doctors*10 }}%;">
+{{ doctors }}
+</div>
+</div>
+
+<h5>🧑 Patients ({{ patients }})</h5>
+
+<div class="progress mb-3">
+<div class="progress-bar bg-success"
+style="width: {{ patients*10 }}%;">
+{{ patients }}
+</div>
+</div>
+
+<h5>📅 Appointments ({{ appointments }})</h5>
+
+<div class="progress mb-3">
+<div class="progress-bar bg-warning"
+style="width: {{ appointments*10 }}%;">
+{{ appointments }}
+</div>
+</div>
+
+<h5>💰 Bills ({{ bills }})</h5>
+
+<div class="progress mb-3">
+<div class="progress-bar bg-danger"
+style="width: {{ bills*10 }}%;">
+{{ bills }}
+</div>
+</div>
+
+</div>
+
+<br>
+
+<div class="card p-4">
+
+<h3>🏥 About Hospital Management System</h3>
+
+<hr>
 
 <p>
-This Hospital Management System is built using Flask and helps manage
-doctors, patients, appointments and hospital records in a simple way.
+
+The Hospital Management System is a web-based application developed using
+<b>Python Flask, HTML, CSS and Bootstrap</b>.
+
+It helps hospitals manage doctors, patients, appointments, billing,
+reports, online appointment booking and online payment through a
+simple, secure and user-friendly interface.
+
 </p>
 
 </div>
@@ -133,4 +269,6 @@ doctors, patients, appointments and hospital records in a simple way.
 </div>
 
 </body>
+
 </html>
+```

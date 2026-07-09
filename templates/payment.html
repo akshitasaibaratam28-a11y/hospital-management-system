@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Payment</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#11998e,#38ef7d);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            background:white;
+            width:420px;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 10px 20px rgba(0,0,0,.3);
+        }
+
+        h1{
+            text-align:center;
+            color:#11998e;
+            margin-bottom:20px;
+        }
+
+        label{
+            font-weight:bold;
+            display:block;
+            margin-top:15px;
+        }
+
+        input,select{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            border:1px solid #ccc;
+            border-radius:8px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            margin-top:20px;
+            background:#11998e;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:18px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0b7d73;
+        }
+
+        .success{
+            text-align:center;
+            margin-top:15px;
+            color:green;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💳 Online Payment</h1>
+
+<form action="/payment_success" method="POST">
+
+<label>Patient Name</label>
+<input type="text" name="patient_name" required>
+
+<label>Bill Amount (₹)</label>
+<input type="number" name="amount" required>
+
+<label>Payment Method</label>
+
+<select name="method">
+<option>UPI</option>
+<option>Debit Card</option>
+<option>Credit Card</option>
+<option>Net Banking</option>
+</select>
+
+<button type="submit">Pay Now</button>
+
+</form>
+
+<p class="success">✔ Secure Payment Portal</p>
+
+</div>
+
+</body>
+</html>
